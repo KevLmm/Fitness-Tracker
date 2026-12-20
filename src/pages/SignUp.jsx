@@ -62,66 +62,79 @@ function SignUp() {
                         placeholder="First Name"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
+                        required
                     />
                     <input
                         type="text"
                         placeholder="Last Name"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
+                        required
                     />
                     <input
                         type="number"
                         placeholder="Age"
                         value={age}
                         onChange={(e) => setAge(e.target.value)}
+                        required
                     />
                     <input
                         type="email"
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        required
                     />
                     <input
                         type="password"
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
                     <label htmlFor="feet">Height:</label>
-                    <select
-                     id="feet" value ={feet} 
-                     onChange={(e) => setFeet(e.target.value)}
-                        required
-                    >
-                        <option value="">Select Feet</option>
-                        {[4, 5, 6, 7].map((n) => (
-                            <option key = {n} value={n}>{n} ft</option>
-                        ))}
+                    <div className = "height-row">
+                        <select
+                            id="feet" value ={feet} 
+                            onChange={(e) => setFeet(e.target.value)}
+                            required
+                        >
+                            <option value="">Select Feet</option>
+                            {[4, 5, 6, 7].map((n) => (
+                                <option key = {n} value={n}>{n} ft</option>
+                            ))}
                         
-                    </select>
-                    <select 
-                    id ="inches" value ={inches} 
-                    onChange={(e) => setInches(e.target.value)}
-                        required
-                    >
-                        <option value="">Select Inches</option>
-                        {Array.from({ length: 12}, (_, i) => (
+                        </select>
+                        <select 
+                            id ="inches" value ={inches} 
+                            onChange={(e) => setInches(e.target.value)}
+                            required
+                        >
+                            <option value="">Select Inches</option>
+                            {Array.from({ length: 12}, (_, i) => (
                             <option key ={i} value ={i}>{i} in</option>
-                        ))}
+                            ))}
                         
-                    </select>
+                        </select>
+                    </div>
                     <input
                         type="number"
                         placeholder="Weight (lbs)"
                         value={weight}
                         onChange={(e) => setWeight(e.target.value)}
                     />
-                    <input
-                        type="text"
-                        placeholder="Fitness Goal"
-                        value={fitnessGoal}
-                        onChange={(e) => setFitnessGoal(e.target.value)}
-                    />
+                    <select
+                        id = "fitness-goal" value ={fitnessGoal}
+                        onChange = {(e) => setFitnessGoal(e.target.value)}
+                        required
+                    >
+                        <option value="">Select fitness goal</option>
+                        <option value="Weight-Loss">Weight Loss</option>
+                        <option value="Strength/Muscle Gain">Strength/Muscle Gain</option>
+                        <option value="Endurance">Endurance</option>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Maintain">Maintain</option>
+                    </select>
                     {error && <p style={{ color: '#f87171' }}>{error}</p>}
                     <button type="submit" className="btn btn-filled" disabled ={loading}>
                         {loading ? 'Creating account...' : 'Create Account'}

@@ -99,9 +99,60 @@
   color: #22d3ee;
 }
 
+.height-row {
+  display: flex;
+  gap: 12px
+}
+
+.height-row select {
+  flex: 1
+}
+
+
+
+.error-message {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  color: #fa1818;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  text-align: center;
+}
+
 form {
   display: flex;
   flex-direction: column;
   gap: 16px;
   width: 320px;
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(600px, 90%);
+}
+
+.plan-day {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.plan-day h3,
+.plan-day p {
+  margin: 0;
+}
+
+.plan-day p {
+  margin-top: 4px;
+  color: #94a3b8;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
+  color: #94a3b8;
 }

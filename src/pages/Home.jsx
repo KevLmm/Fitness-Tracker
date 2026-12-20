@@ -1,7 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 
 function Home() {
+
+    const { session } = useAuth()
+    if (session) return <Navigate to ="/dashboard" replace />
+
     return (
         <div className="home">
             <header className="navbar">

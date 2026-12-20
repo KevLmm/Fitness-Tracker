@@ -14,7 +14,9 @@ function Login() {
         e.preventDefault()
         setError('')
         setLoading(true)
-        const { error } = await supabase.auth.signInWithPassword({
+
+     try {
+        const { data, error } = await supabase.auth.signInWithPassword({
             email,
             password
         })
@@ -25,7 +27,10 @@ function Login() {
             return
         }
 
-        navigate('/')
+        navigate('/dashboard')
+     } finally {
+        setLoading(false)
+     }
     }
 
     const [loading, setLoading] = useState(false)
@@ -46,7 +51,7 @@ function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 />
-                {error && <p style={{ color: '#f87171' }}>{error}</p>}
+                {error && <p className="error-message">{error}</p>}
                 <button type="submit" className="btn btn-filled" disabled={loading}>
                     {loading ? 'Logging in...' : 'Login'}
                 </button>
