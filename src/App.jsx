@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import SignUp from './pages/SignUp'
 import Login from './pages/Login'
 import PlanGenerator from './pages/PlanGenerator'
+import ChangeGoal from './pages/ChangeGoal'
 
 function App() {
   return (
@@ -29,7 +30,17 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      <Route
+        path="/goal"
+        element={
+          <ProtectedRoute>
+            <ChangeGoal />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
+
   )
 }
 

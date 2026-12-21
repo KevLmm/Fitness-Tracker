@@ -43,7 +43,7 @@ export function AuthProvider ({ children }) {
     }, [session])
 
     return (
-        <AuthContext.Provider value ={{ session, loading, profile }}>
+        <AuthContext.Provider value ={{ session, loading, profile, setProfile }}>
             {children}
         </AuthContext.Provider>
     
